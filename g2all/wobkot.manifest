@@ -1,15 +1,24 @@
-CACHE MANIFEST 
+CACHE MANIFEST
+# Abram Fix — محرك wobkot (المصدر: GamerHack)
 
 CACHE:
+../index.html
+../mrps-home.css
+../icon0.jpeg
+../icon0.png
+../fw13/index.html
+../ui/router.js
+../ui/run.css
+../ui/status.js
+../img.jpg
 ../style.css
-../waves.svg
 goldhen_2.4b18.14.bin
 index.html
-wobkot\kernel.js
 wobkot\main.js
-wobkot\misc.js
+wobkot\kernel.js
 wobkot\userland.js
 wobkot\worker.js
+wobkot\misc.js
 wobkot\ps4\afterglow.js
 wobkot\ps4\impl.js
 

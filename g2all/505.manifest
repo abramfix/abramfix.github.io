@@ -1,8 +1,18 @@
-CACHE MANIFEST 
+CACHE MANIFEST
+# Corrected identity and logo v2 
 
-CACHE: 
+# Abram Fix merged UI v1 transparent footer
+CACHE:
+../index.html
+../mrps-home.css
+../icon0.jpeg
+../icon0.png
+../fw13/index.html
+../ui/router.js
+../ui/run.css
+../ui/status.js 
+../img.jpg
 ../style.css
-../waves.svg
 goldhen_2.4b18.14.bin
 index.html
 505\exploit.js

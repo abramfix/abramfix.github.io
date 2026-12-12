@@ -1,8 +1,9 @@
-CACHE MANIFEST 
+CACHE MANIFEST
+# Corrected identity and logo v2 
 
 CACHE: 
+../img.jpg
 ../style.css
-../waves.svg
 frontend.js
 goldhen_2.4b18.14.bin
 index.html
