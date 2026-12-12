@@ -1,37 +1,9 @@
-# Abram Fix — PS4 Multi FW Host
+# PS4 Exploit Host
+Firmwares: `5.05` `6.72` `7.XX` `8.XX` `9.XX` `10.XX` `11.XX` `12.XX` `13.XX` `14.00` `14.02`
 
-واجهة تشغيل PS4 مبنية على محرك [WebKitty](https://github.com/ArabPixel/WebKitty).
+## Steps:
 
-الإصدارات المدعومة: `4.50 - 5.07` · `6.70 - 6.72` · `7.00 - 14.02`
-
-التصميم والواجهة: **Mr Sherif Abd El-Moniem (Mr PS Store)**
-هدية خاصة لـ **Abram (Abram Fix)**
-
-## طريقة الاستخدام
-
-1. افتح الصفحة من متصفح البلايستيشن.
-2. اضغط زر PS في منتصف الصفحة ليتم التعرف على إصدار الجهاز واختيار سلسلة التشغيل المناسبة تلقائيًا.
-3. انتظر حتى يتم حفظ ملفات الأوفلاين في الكاش، ثم أغلق المتصفح وافصل الإنترنت.
-4. ارجع للمتصفح مرة أخرى وافتح الصفحة، وستعمل بدون إنترنت.
-
-## ملاحظات
-
-- الحمولات (Payloads) تُحمَّل من قسم Tools / Homebrew / Linux بعد نجاح التهكير.
-- قسم Advanced يظهر من الإعدادات.
-- إذا كان الموقع على HTTPS فلن تعمل الحمولات عبر خادم محلي؛ استخدم HTTP كما يطلب التنبيه.
-
-## الترخيص والفضل
-
-هذا المشروع مبني على [WebKitty](https://github.com/ArabPixel/WebKitty) وهو مرخّص تحت
-**AGPL-3.0**. ملف الترخيص الكامل موجود في [LICENSE](LICENSE)، وكل تعديل على هذا
-المشروع يخضع لنفس الترخيص. الكود المصدري للمحرك الأصلي متاح على
-<https://github.com/ArabPixel/WebKitty>.
-
-شكر لكل مطوري الثغرات والحمولات الأصلية: abc، sleirsgoevy، TheFlow، Flatz، Al Azif،
-Nathan Fargo، ufm42، Egycnq، Fire30، Jordy، Sonic-Iso، Feyzee61، Raw Game، m0zz،
-ArabPixel، Dr.Yenyen، Teligin174، ومطوري الحمولات.
-
-## التواصل
-
-Call: **01080417041** · WhatsApp: **01140434131**
-66 شارع الاقصر بجوار النساجون الشرقيون — امبابه — الجيزه
+- In the console browser go to: ./
+- Select the firmware of your console.
+- Immediately all content will be installed in the offline cache, once finished exit the browser and turn off the Internet.
+- Then go back to Access Browser and Enjoy.
