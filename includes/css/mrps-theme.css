@@ -1,0 +1,717 @@
+/* =========================================================
+   Abram Fix - shell theme for the WebKitty engine
+   Visual identity: Abram Fix (logo, colours, Arabic titles).
+   Engine, payloads and dispatch logic stay untouched.
+   ========================================================= */
+
+:root {
+    --ab-bg: #040811;
+    --ab-blue: #00d2ff;
+    --ab-cyan: #00ffcc;
+    --ab-gold: #ffbe0b;
+    --ab-fire: #ff5e36;
+    --ab-glass: rgba(10, 20, 38, 0.72);
+    --ab-glass-solid: rgba(6, 14, 28, 0.94);
+    --ab-border: rgba(0, 210, 255, 0.45);
+    --ab-glow: 0 0 12px rgba(0, 210, 255, 0.9);
+}
+
+html,
+body {
+    background-color: var(--ab-bg);
+    color: #ffffff;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+body {
+    background-image: linear-gradient(180deg, rgba(2, 9, 20, 0.35), rgba(2, 9, 20, 0.1) 55%, rgba(2, 9, 20, 0.75)), url('../../img.jpg');
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+.mainContainer {
+    background: transparent;
+}
+
+/* =========================================================
+   HEADER BAR
+   ========================================================= */
+
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    margin: 12px auto 0;
+    width: 92%;
+    max-width: 1100px;
+    min-height: 58px;
+    background: rgba(8, 16, 32, 0.72);
+    border-radius: 16px;
+    border: 2px solid var(--ab-blue);
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+.brand-badge {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo-mini {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid var(--ab-blue);
+    margin: 0 0 0 0 !important;
+}
+
+.brand-name {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+    text-shadow: var(--ab-glow);
+    white-space: nowrap;
+    margin-left: 10px;
+}
+
+.header-bar #msgs {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: var(--ab-blue);
+    text-shadow: var(--ab-glow);
+    text-align: center;
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 12px;
+    margin: 0;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: var(--ab-cyan);
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--ab-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--ab-cyan);
+    display: inline-block;
+    margin-right: 8px;
+}
+
+/* =========================================================
+   TOOLBAR (settings / about / theme / update cache)
+   ========================================================= */
+
+.shell-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 92%;
+    max-width: 1100px;
+    margin: 10px auto 0;
+}
+
+.shell-toolbar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 7px 14px;
+    margin: 4px 5px;
+    color: #d7ecff;
+    background: rgba(10, 26, 48, 0.9);
+    border: 2px solid rgba(0, 210, 255, 0.5);
+    border-radius: 10px;
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
+
+.shell-toolbar button:hover {
+    color: #ffffff;
+    border-color: var(--ab-cyan);
+    background: rgba(14, 44, 72, 0.95);
+    box-shadow: 0 0 14px rgba(0, 255, 204, 0.35);
+}
+
+.shell-toolbar button svg {
+    margin: 0 !important;
+}
+
+/* =========================================================
+   INITIAL SCREEN LAYOUT
+   ========================================================= */
+
+#initial-screen {
+    height: auto !important;
+    min-height: 100vh;
+    padding: 0 0 0 0 !important;
+    justify-content: flex-start;
+    background: transparent;
+}
+
+.glass-container {
+    width: 90%;
+    max-width: 820px;
+    margin: 14px auto 12px;
+    padding: 20px 24px 24px;
+    background: rgba(7, 17, 33, 0.86);
+    border-radius: 20px;
+    border: 2px solid var(--ab-border);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(0, 210, 255, 0.16);
+    text-align: center;
+    box-sizing: border-box;
+    z-index: 5;
+}
+
+.logo-hero {
+    width: 74px;
+    height: 74px;
+    border-radius: 16px;
+    object-fit: cover;
+    border: 2px solid var(--ab-blue);
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.6);
+    display: block;
+    margin: 0 auto 8px !important;
+}
+
+.hero-slogan {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: var(--ab-blue);
+    text-shadow: var(--ab-glow);
+    margin-bottom: 4px;
+}
+
+.hero-range {
+    direction: ltr;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #9fb6cc;
+    margin-bottom: 12px;
+}
+
+/* PS launch button */
+#pslogo {
+    display: block;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 4px auto 0;
+}
+
+#ps-logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 132px;
+    height: 132px;
+    padding: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, rgba(0, 210, 255, 0.28), rgba(4, 12, 26, 0.9) 70%);
+    border: 3px solid var(--ab-blue);
+    box-shadow: 0 0 28px rgba(0, 210, 255, 0.55), inset 0 0 24px rgba(0, 210, 255, 0.25);
+    cursor: pointer;
+}
+
+#ps-logo-container:hover {
+    border-color: var(--ab-cyan);
+    box-shadow: 0 0 34px rgba(0, 255, 204, 0.7);
+}
+
+#ps-logo {
+    width: 76px;
+    height: 76px;
+    margin: 0 !important;
+}
+
+#click-to-start-text {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-shadow: 0 2px 6px #000;
+    margin: 12px 0 4px !important;
+}
+
+.compatibilityMessage {
+    text-align: center;
+    margin-top: 6px;
+}
+
+#PS4FW {
+    color: #62ffe1 !important;
+    font-size: 16px;
+    font-weight: bold;
+    color: #e8f4ff;
+    margin: 4px 0 !important;
+    text-shadow: 0 2px 5px #000;
+}
+
+#exploitChainLabel {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--ab-cyan);
+    margin: 2px 0 0 !important;
+    text-shadow: 0 2px 5px #000;
+}
+
+/* HEN flavour cards */
+#choosejb-initial {
+    margin-top: 16px;
+    padding: 14px 12px;
+    background: rgba(6, 16, 32, 0.82) !important;
+    border: 2px solid rgba(0, 210, 255, 0.28);
+    border-radius: 14px;
+    text-align: center;
+}
+
+#choosejb-initial h3 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--ab-blue);
+    text-shadow: var(--ab-glow);
+    margin-bottom: 10px;
+}
+
+#choosejb-initial label {
+    background: rgba(14, 34, 62, 0.9) !important;
+    border: 2px solid rgba(0, 210, 255, 0.35) !important;
+    border-radius: 10px !important;
+    margin: 4px !important;
+}
+
+#choosejb-initial label:hover {
+    border-color: var(--ab-cyan) !important;
+    background: rgba(20, 48, 82, 0.95) !important;
+}
+
+#choosejb-initial label span {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 15px;
+    color: #ffffff;
+}
+
+#scrollDown {
+    position: static !important;
+    margin: 14px auto 0 !important;
+    color: var(--ab-blue);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    display: block;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer-bar {
+    text-align: center;
+    padding: 14px 18px 18px;
+    margin-top: auto;
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.7;
+    color: #cbd5e1;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    text-shadow: 0 2px 4px #000, 0 0 8px #000;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-bar a {
+    color: #ff3b3b;
+    text-decoration: none;
+    font-weight: 900;
+    text-shadow: 0 0 8px rgba(255, 40, 40, 0.75);
+}
+
+.footer-bar a:hover {
+    color: #ff7878;
+}
+
+.footer-bar .credit-line {
+    font-size: 12px;
+    font-weight: bold;
+    color: #9fb6cc;
+    margin-top: 6px;
+}
+
+.footer-bar .credit-line a {
+    color: var(--ab-cyan);
+    text-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
+}
+
+/* =========================================================
+   EXPLOIT SCREEN
+   ========================================================= */
+
+#exploit-main-screen {
+    height: auto !important;
+    min-height: 100vh;
+    background: transparent !important;
+}
+
+#exploitContainer {
+    height: auto !important;
+    min-height: 100vh;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 16px !important;
+    box-sizing: border-box;
+    align-items: stretch;
+}
+
+#exploit-status-panel,
+#payloadsSection {
+    background: var(--ab-glass-solid) !important;
+    border: 2px solid rgba(0, 210, 255, 0.32) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+    margin: 6px;
+}
+
+#exploit-status-panel h2,
+#payloads-section-title,
+#exploit-status-panel #successRate {
+    font-family: "Arial Black", Arial, sans-serif;
+    color: var(--ab-blue);
+    text-shadow: var(--ab-glow);
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+#DebugConsole {
+    background: #01060d !important;
+    border: 1px solid rgba(0, 210, 255, 0.3);
+    border-radius: 10px;
+    color: #c7f7ff;
+}
+
+#DebugConsole pre {
+    font-family: "Liberation Mono", "Courier New", monospace;
+    font-size: 11px;
+    color: #b9f2ff;
+}
+
+#exploitRun {
+    background: linear-gradient(180deg, #0a6c92, #064560) !important;
+    border: 2px solid var(--ab-blue) !important;
+    border-radius: 10px !important;
+    color: #ffffff !important;
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    width: 100%;
+    min-height: 50px;
+    box-shadow: 0 0 16px rgba(0, 210, 255, 0.3);
+}
+
+#exploitRun:hover {
+    background: linear-gradient(180deg, #0d86b4, #075671) !important;
+    box-shadow: 0 0 22px rgba(0, 255, 204, 0.45);
+}
+
+#exploitRunLabel {
+    color: #ffffff;
+}
+
+#henSelection label {
+    background: rgba(14, 34, 62, 0.9) !important;
+    border: 2px solid rgba(0, 210, 255, 0.35) !important;
+    border-radius: 10px !important;
+    margin: 3px !important;
+}
+
+#henSelection label span {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* tabs */
+.tabs {
+    background: rgba(6, 16, 32, 0.9) !important;
+    border-bottom: 1px solid rgba(0, 210, 255, 0.25);
+    border-radius: 10px 10px 0 0;
+}
+
+.tabs button {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+/* payload cards: payload metadata is English, so keep the card body LTR */
+.payload-card {
+    direction: ltr;
+}
+
+.payload-card .text-start,
+.payload-card h3,
+.payload-card p {
+    text-align: left;
+}
+
+/* payload cards */
+.payload-card .bg-gray-800,
+.payloadContainer .bg-gray-800 {
+    background: linear-gradient(135deg, rgba(16, 34, 65, 0.94), rgba(5, 14, 30, 0.96)) !important;
+    border: 2px solid rgba(0, 210, 255, 0.3) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.payload-card:hover .bg-gray-800 {
+    border-color: var(--ab-cyan) !important;
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+}
+
+.payload-card h3 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.payload-card p {
+    color: rgba(226, 240, 255, 0.78);
+}
+
+/* =========================================================
+   POPUPS
+   ========================================================= */
+
+#about-popup,
+#settings-popup,
+#theme-popup,
+#choose-fanThreshold {
+    background: var(--ab-glass-solid) !important;
+    border: 2px solid var(--ab-border);
+    border-radius: 18px !important;
+    box-shadow: 0 0 40px rgba(0, 210, 255, 0.28);
+    color: #ffffff;
+}
+
+#about-popup h2,
+#settings-popup h2,
+#theme-popup h2,
+#choose-fanThreshold h2 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--ab-blue);
+    text-shadow: var(--ab-glow);
+}
+
+#about-popup h3,
+#settings-popup h3,
+#theme-popup h3,
+#choose-fanThreshold h3 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 15px;
+    color: var(--ab-cyan);
+}
+
+#about-popup #close-about,
+#settings-popup #close-settings,
+#theme-popup #close-theme,
+#choose-fanThreshold #close-fanChoose {
+    background: linear-gradient(180deg, #0a6c92, #064560) !important;
+    border: 2px solid var(--ab-blue);
+    border-radius: 10px;
+    font-family: "Arial Black", Arial, sans-serif;
+    font-weight: 900;
+    min-height: 46px;
+}
+
+#settings-popup #scanPayLoader,
+#settings-popup #shutdownServerBtn {
+    border-radius: 10px;
+    font-family: "Arial Black", Arial, sans-serif;
+    font-weight: 900;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 850px) {
+    .header-bar {
+        height: auto;
+        flex-direction: row;
+        padding: 8px 10px;
+    }
+
+    .header-bar #msgs {
+        display: none;
+    }
+
+    .brand-name {
+        font-size: 15px;
+    }
+
+    .status-indicator {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+    }
+
+    .glass-container {
+        width: 94%;
+        padding: 16px 12px 18px;
+    }
+
+    #ps-logo-container {
+        width: 108px;
+        height: 108px;
+    }
+
+    #ps-logo {
+        width: 62px;
+        height: 62px;
+    }
+
+    .hero-slogan {
+        font-size: 15px;
+        letter-spacing: 3px;
+    }
+
+    #click-to-start-text {
+        font-size: 16px;
+    }
+
+    .footer-bar {
+        font-size: 12px;
+    }
+
+    #exploitContainer {
+        display: flex !important;
+        flex-direction: column;
+    }
+}
+
+@media (max-height: 760px) and (min-width: 851px) {
+    .header-bar {
+        margin-top: 6px;
+        min-height: 46px;
+        padding: 6px 18px;
+    }
+
+    .shell-toolbar {
+        margin-top: 5px;
+    }
+
+    .shell-toolbar button {
+        min-height: 32px;
+        padding: 5px 12px;
+        font-size: 12px;
+    }
+
+    .glass-container {
+        margin: 7px auto;
+        padding: 10px 20px 12px;
+    }
+
+    .logo-hero {
+        width: 52px;
+        height: 52px;
+        margin-bottom: 3px !important;
+    }
+
+    .hero-slogan {
+        font-size: 15px;
+        letter-spacing: 4px;
+    }
+
+    .hero-range {
+        font-size: 11px;
+        margin-bottom: 6px;
+    }
+
+    #ps-logo-container {
+        width: 94px;
+        height: 94px;
+    }
+
+    #ps-logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    #click-to-start-text {
+        font-size: 16px;
+        margin: 7px 0 2px !important;
+    }
+
+    #PS4FW {
+        font-size: 14px;
+        margin: 2px 0 !important;
+    }
+
+    #exploitChainLabel {
+        font-size: 12px;
+    }
+
+    #choosejb-initial {
+        margin-top: 8px;
+        padding: 8px 10px;
+    }
+
+    #choosejb-initial h3 {
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    #choosejb-initial label {
+        padding-top: 4px !important;
+        padding-bottom: 4px !important;
+    }
+
+    #scrollDown {
+        margin: 4px auto 0 !important;
+    }
+
+    .footer-bar {
+        padding: 6px 15px 10px;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .footer-bar .credit-line {
+        font-size: 11px;
+        margin-top: 3px;
+    }
+}

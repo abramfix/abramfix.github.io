@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>Abram Fix - تجهيز الكاش</title>
+    <meta name="author" content="Abram Fix">
+    <link rel="icon" href="./icon0.png" type="image/png">
+    <link rel="stylesheet" href="./includes/css/colors/default.css">
+    <link rel="stylesheet" href="./includes/css/layouts/index.css">
+    <link rel="stylesheet" href="./includes/css/cache.css">
+    <style>
+        body { background: #040811 url('./img.jpg') center center / cover no-repeat fixed; color: #fff; font-family: "Trebuchet MS", Arial, sans-serif; margin: 0; }
+        body::before { content: ""; position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(2, 9, 20, 0.72); }
+        body { display: flex; flex-direction: column; min-height: 100vh; }
+        .mainContainer { height: auto; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+        .cache-screen { position: relative; z-index: 2; min-height: auto; flex: 1 1 auto; justify-content: center; }
+        .cache-box { background: rgba(7, 17, 33, 0.9); border: 2px solid rgba(0, 210, 255, 0.5); border-radius: 20px; box-shadow: 0 0 34px rgba(0, 210, 255, 0.3); padding: 26px 30px; min-width: 320px; }
+        .cache-footer { position: relative; z-index: 2; text-align: center; color: #d7ecff; font-weight: bold; font-size: 13px; padding: 0 0 18px; }
+        .cache-title { font-family: "Arial Black", Arial, sans-serif; color: #00d2ff; text-shadow: 0 0 12px rgba(0,210,255,.9); }
+        .progress-bar-wrap { border: 2px solid rgba(0,210,255,.55); border-radius: 10px; box-shadow: 0 0 16px rgba(0,210,255,.35); }
+        .progress-bar-fill { background: linear-gradient(90deg, #00d2ff, #00ffcc); }
+        .cache-subtitle { color: #d7ecff; font-weight: bold; }
+        #fwElement { color: #00ffcc; font-weight: bold; }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white">
+    <main class="mainContainer">
+        <section class="cache-screen">
+            <div class="cache-box">
+                <div class="cache-title">جاري تجهيز كاش Abram Fix</div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" id="progressFill"></div>
+                </div>
+                <div class="cache-subtitle" id="cacheStatus">جاري التجهيز...</div>
+                <div id="fwElement" style="margin-top:12px"></div>
+            </div>
+        </section>
+        <div class="cache-footer">نظام الكاش حسب إصدار الجهاز &middot; Abram Fix</div>
+    </main>
+
+    <iframe id="cacheFrame" src="about:blank"></iframe>
+
+    <script src="./includes/js/storage.js"></script>
+    <script src="./includes/js/testMode.js"></script>
+    <script src="./includes/js/firmware.js"></script>
+    <script>
+        var fwVersion = getPs4FwVersion();
+        var targetPage = getCachePage(fwVersion);
+
+        var statusEl = document.getElementById('cacheStatus');
+        var fillEl = document.getElementById('progressFill');
+        var frame = document.getElementById('cacheFrame');
+
+        // display firmware
+        document.getElementById('fwElement').textContent = 'الإصدار ' + fwVersion
+        // Listen for postMessages from the iframe (iframe_cache.js)
+        window.addEventListener('message', function (event) {
+            var data = event.data;
+            if (!data || !data.type) return;
+
+            if (data.type === 'CACHE_CHECKING') {
+                statusEl.textContent = 'جاري التحقق من التحديثات...';
+
+            } else if (data.type === 'CACHE_DOWNLOADING') {
+                statusEl.textContent = 'جاري حفظ الملفات الجديدة...';
+
+            } else if (data.type === 'CACHE_PROGRESS') {
+                if (data.percent >= 0) {
+                    fillEl.style.width = data.percent + '%';
+                    statusEl.textContent = 'جاري حفظ التحديث... ' + data.percent + '%';
+                } else if (data.loaded && data.total) {
+                    statusEl.textContent = 'جاري حفظ التحديث... (' + data.loaded + ' من ' + data.total + ')';
+                } else {
+                    statusEl.textContent = 'جاري حفظ التحديثات...';
+                }
+
+            } else if (data.type === 'CACHE_COMPLETE') {
+                fillEl.style.width = '100%';
+                statusEl.textContent = 'اكتمل الكاش! جاري التحويل...';
+                setTimeout(function () {
+                    window.location.replace(mainPage);
+                }, 1000);
+
+            } else if (data.type === 'CACHE_UPDATED') {
+                fillEl.style.width = '100%';
+                statusEl.textContent = 'تم التحديث لآخر إصدار! جاري التحويل...';
+                setTimeout(function () {
+                    window.location.replace(mainPage);
+                }, 1000);
+
+            } else if (data.type === 'CACHE_UP_TO_DATE') {
+                fillEl.style.width = '100%';
+                statusEl.textContent = 'الكاش محدّث بالفعل! جاري التحويل...';
+                setTimeout(function () {
+                    window.location.replace(mainPage);
+                }, 800);
+
+            } else if (data.type === 'CACHE_ERROR') {
+                var reason = data.reason || 'خطأ غير معروف';
+                statusEl.textContent = 'خطأ في الكاش: ' + reason;
+                setTimeout(function () {
+                    // window.location.replace(mainPage);
+                }, 3000);
+            }
+        }, false);
+
+        // Load the firmware-based cache page into the hidden iframe
+        statusEl.textContent = 'جاري تجهيز الكاش لإصدار ' + (fwVersion || 'غير معروف') + '...';
+        frame.src = targetPage;
+    </script>
+</body>
+
+</html>
